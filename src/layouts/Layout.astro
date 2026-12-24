@@ -19,9 +19,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2a14 14 0 0 1 14 14v14H2V16A14 14 0 0 1 16 2Z' fill='%230b3d2e'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23f2b33d'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23073b2a'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23e4571e'/%3E%3C/svg%3E"
     />
-    <meta name="theme-color" content="#0b3d2e" />
+    <meta name="theme-color" content="#073b2a" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content={site.nama} />
@@ -37,23 +37,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </html>
 
 <style is:global>
-  /* Token desain — identitas: lengkung mihrab, hijau zamrud, kunyit.
-     Font memakai font sistem: tidak ada unduhan webfont, jadi tidak
-     ada render-blocking dan tidak ada pergeseran layout (CLS 0). */
+  /* Swiss hangat: grid ketat, tipografi sans sistem, garis rule,
+     hijau tua + satu aksen oranye bakar. Font sistem = tanpa unduhan
+     webfont, tanpa render-blocking, CLS 0 (target PageSpeed 100). */
   :root {
-    --zamrud: #0b3d2e;
-    --zamrud-gelap: #072a20;
-    --daun: #14684a;
-    --kunyit: #f2b33d;
-    --kunyit-teks: #8a5a00;
-    --sage: #e9f0e7;
-    --kertas: #fbfcfa;
-    --tinta: #14231b;
-    --redup: #3f5147;
-    --garis: #d5dfd2;
-    --radius: 18px;
-    --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --hijau: #073b2a;
+    --hijau-2: #0c5238;
+    --oranye: #c2410c;
+    --oranye-teks: #b23e0d;
+    --kertas: #fcfcf9;
+    --hangat: #f3efe4;
+    --tinta: #101613;
+    --redup: #46524b;
+    --garis: #d8dcd2;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -62,38 +59,42 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     font-family: var(--sans);
     color: var(--tinta);
     background: var(--kertas);
-    line-height: 1.6;
+    line-height: 1.55;
     font-size: 1.0625rem;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: var(--serif); line-height: 1.12; margin: 0; font-weight: 700; }
+  h1, h2, h3 { line-height: 1.02; margin: 0; font-weight: 700; letter-spacing: -0.03em; }
   p { margin: 0; }
-  a { color: var(--daun); }
-  :focus-visible { outline: 3px solid var(--kunyit); outline-offset: 3px; border-radius: 4px; }
+  a { color: var(--hijau-2); }
+  :focus-visible { outline: 3px solid var(--oranye); outline-offset: 3px; }
   .skip {
-    position: absolute; left: 1rem; top: -4rem; z-index: 20;
-    background: var(--zamrud); color: #fff; padding: .65rem 1rem; border-radius: 0 0 10px 10px;
+    position: absolute; left: 1rem; top: -4rem; z-index: 30;
+    background: var(--hijau); color: #fff; padding: .65rem 1rem;
     transition: top .15s ease;
   }
   .skip:focus { top: 0; color: #fff; }
-  .wadah { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-  section { padding-block: clamp(3.5rem, 8vw, 6rem); }
-  /* Lompatan anchor tidak boleh tertutup header sticky (72px) */
+  .wadah { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   section[id], main[id] { scroll-margin-top: 5.5rem; }
-  .judul-seksi { font-size: clamp(1.9rem, 4.5vw, 2.7rem); max-width: 22ch; }
-  .pengantar { color: var(--redup); max-width: 62ch; margin-top: .9rem; }
+  .label {
+    font-size: .8rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--oranye-teks);
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem;
+  }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--garis); }
+  .judul-seksi { font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 18ch; }
+  .pengantar { color: var(--redup); max-width: 60ch; margin-top: 1.1rem; font-size: 1.08rem; }
   .tombol {
     display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-    min-height: 52px; padding: .8rem 1.5rem; border-radius: 999px;
+    min-height: 52px; padding: .8rem 1.6rem; border-radius: 999px;
     font-weight: 700; text-decoration: none; font-size: 1rem;
-    border: 2px solid transparent;
+    border: 2px solid transparent; white-space: nowrap;
   }
-  .tombol-utama { background: var(--zamrud); color: #fff; }
-  .tombol-utama:hover { background: var(--daun); }
-  .tombol-kunyit { background: var(--kunyit); color: #2a1c00; }
-  .tombol-kunyit:hover { background: #ffc95e; }
-  .tombol-garis { border-color: var(--zamrud); color: var(--zamrud); background: transparent; }
-  .tombol-garis:hover { background: var(--sage); }
+  .tombol-oranye { background: var(--oranye); color: #fff; }
+  .tombol-oranye:hover { background: #a8380a; }
+  .tombol-hijau { background: var(--hijau); color: #fff; }
+  .tombol-hijau:hover { background: var(--hijau-2); }
+  .tombol-garis { border-color: currentColor; background: transparent; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
