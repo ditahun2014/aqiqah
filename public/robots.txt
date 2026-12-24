@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://aqiqah.pages.dev/sitemap.xml

@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, waLink, paket } from '../data/site';
+const waUmum = waLink(`Assalamu'alaikum, saya mau tanya-tanya dulu soal paket aqiqah ${site.nama}.`);
+const nomorTampil = `+${site.whatsapp.slice(0, 2)} ${site.whatsapp.slice(2, 5)}-${site.whatsapp.slice(5, 9)}-${site.whatsapp.slice(9)}`;
+---
+
+<Layout
+  title={`Kontak | ${site.nama}`}
+  description={`Hubungi ${site.nama} untuk konsultasi paket aqiqah di ${site.kota}: WhatsApp, email, alamat, dan jam layanan. Konsultasi gratis tanpa wajib pesan.`}
+>
+  <main id="utama">
+    <div class="wadah kepala-halaman">
+      <p class="label">Kontak</p>
+      <h1>Tanya dulu, putuskan belakangan</h1>
+      <p class="pengantar">
+        Ceritakan tanggal acara, putra atau putri, dan perkiraan jumlah tamu.
+        Kami bantu hitungkan paket dan jumlah box yang pas, lengkap dengan
+        rinciannya, sebelum Anda memutuskan apa pun.
+      </p>
+    </div>
+
+    <section class="seksi-rapat" aria-label="Saluran kontak">
+      <div class="wadah kontak-grid">
+        <div class="kontak-utama">
+          <h2>WhatsApp</h2>
+          <p class="kontak-nomor">{nomorTampil}</p>
+          <p>Balasan tercepat di jam layanan. Sebutkan kota dan tanggal acara agar kami bisa langsung cek ketersediaan hewan dan slot dapur.</p>
+          <a class="tombol tombol-aksen" href={waUmum} rel="noopener">Chat WhatsApp sekarang</a>
+        </div>
+        <dl class="kontak-rinci">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          </div>
+          <div>
+            <dt>Alamat</dt>
+            <dd>{site.alamat}</dd>
+          </div>
+          <div>
+            <dt>Jam layanan</dt>
+            <dd>{site.jamLayanan}</dd>
+          </div>
+          <div>
+            <dt>Area antar</dt>
+            <dd>{site.area.join(', ')} dan sekitarnya</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="seksi-naik" aria-labelledby="judul-siapkan">
+      <div class="wadah dua-kolom">
+        <div>
+          <p class="label">Sebelum chat</p>
+          <h2 class="judul-seksi" id="judul-siapkan">Tiga hal yang membantu kami menghitung</h2>
+        </div>
+        <ol class="daftar-siap">
+          <li>
+            <h3>Tanggal acara</h3>
+            <p>Pemesanan idealnya 3–7 hari sebelumnya. Mendadak H-1 tetap kami usahakan selama stok hewan dan slot dapur tersedia.</p>
+          </li>
+          <li>
+            <h3>Putra atau putri</h3>
+            <p>Anak laki-laki dianjurkan dua ekor, anak perempuan satu ekor. Harga di halaman paket dihitung per ekor.</p>
+          </li>
+          <li>
+            <h3>Perkiraan jumlah tamu</h3>
+            <p>Dari situ kami sarankan jumlah box. Paket kami mulai {paket[0].harga} untuk 50 box, dan jumlahnya bisa disesuaikan.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .seksi-rapat { padding-top: 0; }
+  .kontak-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+  .kontak-utama { background: var(--hijau); color: #f7f4ee; border-radius: 16px; padding: 2.25rem; }
+  .kontak-utama h2 { font-size: 1.4rem; }
+  .kontak-nomor { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-block: 1rem .75rem; }
+  .kontak-utama p { color: #cfd8cc; max-width: 46ch; }
+  .kontak-utama .tombol { margin-top: 1.75rem; }
+  .kontak-rinci { margin: 0; }
+  .kontak-rinci div { padding-block: 1.25rem; border-top: 1px solid var(--garis); display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; }
+  .kontak-rinci div:last-child { border-bottom: 1px solid var(--garis); }
+  .kontak-rinci dt { font-family: var(--mono); font-size: .85rem; color: var(--samar); padding-top: .2rem; }
+  .kontak-rinci dd { margin: 0; font-size: 1.08rem; }
+  .seksi-naik { background: var(--naik); }
+  .dua-kolom { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+  .daftar-siap { list-style: none; padding: 0; margin: 0; counter-reset: siap; }
+  .daftar-siap li { padding-block: 1.25rem; border-top: 1px solid var(--garis); }
+  .daftar-siap li:last-child { border-bottom: 1px solid var(--garis); }
+  .daftar-siap h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+  .daftar-siap p { color: var(--redup); }
+  @media (max-width: 960px) {
+    .kontak-grid, .dua-kolom { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kontak-rinci div { grid-template-columns: 1fr; gap: .3rem; }
+    .kontak-utama { padding: 1.75rem; }
+  }
+</style>

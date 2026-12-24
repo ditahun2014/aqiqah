@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site, waLink } from '../../data/site';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const artikel = await getCollection('blog');
+  return artikel.map((a) => ({ params: { slug: a.id }, props: { artikel: a } }));
+}
+
+const { artikel } = Astro.props;
+const { Content } = await render(artikel);
+const formatTanggal = (d: Date) =>
+  d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const waUmum = waLink(`Assalamu'alaikum, saya mau tanya-tanya dulu soal paket aqiqah ${site.nama}.`);
+---
+
+<Layout title={`${artikel.data.judul} | ${site.nama}`} description={artikel.data.ringkasan}>
+  <main id="utama">
+    <article class="wadah artikel">
+      <p class="label"><a href="/blog/">Blog</a> · {artikel.data.kategori} · {formatTanggal(artikel.data.tanggal)}</p>
+      <h1>{artikel.data.judul}</h1>
+      <p class="pengantar">{artikel.data.ringkasan}</p>
+      <div class="isi-artikel">
+        <Content />
+      </div>
+      <aside class="artikel-cta">
+        <h2>Sedang menyiapkan aqiqah si kecil?</h2>
+        <p>Harga paket kami tertulis lengkap di beranda. Konsultasi dan hitungan kebutuhan box gratis, tanpa wajib pesan.</p>
+        <p class="artikel-aksi">
+          <a class="tombol tombol-utama" href="/#paket">Lihat paket &amp; harga</a>
+          <a class="tombol tombol-garis" href={waUmum} rel="noopener">Chat WhatsApp</a>
+        </p>
+      </aside>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .artikel { max-width: 760px; padding-block: clamp(3rem, 7vw, 5rem); }
+  .artikel h1 { font-size: clamp(2.2rem, 5.4vw, 3.5rem); }
+  .label a { color: var(--samar); }
+  .isi-artikel { margin-top: 2.5rem; font-size: 1.1rem; line-height: 1.75; }
+  .isi-artikel :global(h2) { font-size: 1.55rem; margin: 2.5rem 0 1rem; }
+  .isi-artikel :global(p) { margin-bottom: 1.25rem; color: #35302a; }
+  .isi-artikel :global(a) { font-weight: 600; }
+  .isi-artikel :global(strong) { font-weight: 600; }
+  .artikel-cta { margin-top: 3.5rem; border-top: 1px solid var(--garis); padding-top: 2rem; }
+  .artikel-cta h2 { font-size: 1.6rem; margin-bottom: .75rem; }
+  .artikel-cta p { color: var(--redup); max-width: 56ch; }
+  .artikel-aksi { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+</style>

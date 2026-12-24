@@ -1,0 +1,53 @@
+---
+import { site, waLink } from '../data/site';
+const waUmum = waLink(`Assalamu'alaikum, saya mau tanya-tanya dulu soal paket aqiqah ${site.nama}.`);
+const path = Astro.url.pathname;
+const tautan = [
+  { href: '/#paket', teks: 'Paket & harga' },
+  { href: '/tentang/', teks: 'Tentang' },
+  { href: '/blog/', teks: 'Blog' },
+  { href: '/kontak/', teks: 'Kontak' },
+];
+---
+
+<header class="kepala">
+  <div class="wadah kepala-isi">
+    <a class="merek" href="/" aria-label={`${site.nama}, ke beranda`}>
+      <span class="merek-titik" aria-hidden="true"></span>
+      <span>{site.nama}</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      {tautan.map((t) => (
+        <a href={t.href} aria-current={path === t.href ? 'page' : undefined}>{t.teks}</a>
+      ))}
+    </nav>
+    <a class="tombol tombol-utama tombol-kepala" href={waUmum} rel="noopener">Chat WhatsApp</a>
+  </div>
+</header>
+
+<style>
+  .kepala {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--kertas) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--garis);
+  }
+  .kepala-isi { display: flex; align-items: center; gap: 2rem; min-height: 64px; flex-wrap: wrap; }
+  .merek {
+    display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap;
+    font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em;
+    color: var(--tinta); text-decoration: none; margin-right: auto; min-height: 48px;
+  }
+  .merek-titik { width: 12px; height: 12px; border-radius: 50%; background: var(--aksen); flex: none; }
+  nav { display: flex; gap: 1.6rem; }
+  nav a { color: var(--redup); text-decoration: none; font-weight: 500; padding-block: .8rem; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 5px; }
+  .tombol-kepala { min-height: 44px; padding: .55rem 1.15rem; }
+  @media (max-width: 760px) {
+    .kepala-isi { gap: 0 1rem; padding-block: .4rem; }
+    nav { order: 3; width: 100%; gap: 1.3rem; overflow-x: auto; }
+    nav a { padding-block: .55rem; white-space: nowrap; }
+    .tombol-kepala { padding-inline: .95rem; }
+    .merek { font-size: 1.02rem; }
+  }
+</style>

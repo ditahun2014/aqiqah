@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../data/site';
+import { getCollection } from 'astro:content';
+
+const artikel = (await getCollection('blog')).sort(
+  (a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf()
+);
+const formatTanggal = (d: Date) =>
+  d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Layout
+  title={`Blog — Panduan Aqiqah | ${site.nama}`}
+  description="Panduan aqiqah untuk orang tua: harga dan isi paket, syarat hewan, dan cara menghitung kebutuhan nasi box, ditulis apa adanya."
+>
+  <main id="utama">
+    <div class="wadah kepala-halaman">
+      <p class="label">Blog</p>
+      <h1>Panduan aqiqah untuk orang tua</h1>
+      <p class="pengantar">
+        Hal-hal yang biasanya ditanyakan sebelum memesan, kami tuliskan di sini
+        supaya bisa dibaca pelan-pelan, tanpa harus chat dulu.
+      </p>
+    </div>
+    <section class="seksi-rapat" aria-label="Daftar artikel">
+      <div class="wadah">
+        <ul class="daftar-artikel">
+          {artikel.map((a) => (
+            <li>
+              <p class="artikel-meta">{a.data.kategori} · {formatTanggal(a.data.tanggal)}</p>
+              <h2><a href={`/blog/${a.id}/`}>{a.data.judul}</a></h2>
+              <p class="artikel-ringkasan">{a.data.ringkasan}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .seksi-rapat { padding-top: 0; }
+  .daftar-artikel { list-style: none; padding: 0; margin: 0; max-width: 820px; }
+  .daftar-artikel li { padding-block: 2rem; border-top: 1px solid var(--garis); }
+  .daftar-artikel li:last-child { border-bottom: 1px solid var(--garis); }
+  .artikel-meta { font-family: var(--mono); font-size: .85rem; color: var(--samar); margin-bottom: .8rem; }
+  .daftar-artikel h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); max-width: 24ch; }
+  .daftar-artikel h2 a { color: var(--tinta); text-decoration: none; }
+  .daftar-artikel h2 a:hover { color: var(--aksen-gelap); text-decoration: underline; text-underline-offset: 5px; }
+  .artikel-ringkasan { color: var(--redup); margin-top: .8rem; max-width: 62ch; font-size: 1.08rem; }
+</style>

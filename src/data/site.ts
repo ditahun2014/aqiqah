@@ -11,6 +11,8 @@ export const site = {
   whatsapp: '6281234567890',
   alamat: 'Jl. Contoh Raya No. 1, Jakarta',
   jamLayanan: 'Setiap hari, 07.00–21.00 WIB',
+  email: 'halo@aqiqahberkah.example',
+  area: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi'],
 };
 
 export const waLink = (pesan: string) =>
@@ -105,21 +107,6 @@ export const keunggulan = [
   {
     judul: 'Tepat waktu',
     ket: 'Jadwal antar disepakati di awal dan dikonfirmasi ulang sehari sebelum acara.',
-  },
-];
-
-export const testimoni = [
-  {
-    isi: 'Pesan H-3 untuk aqiqah anak pertama. Dokumentasi penyembelihannya dikirim pagi hari, nasi box datang sebelum tamu tiba. Rasanya enak, tamu banyak yang tanya pesan di mana.',
-    nama: 'Rina — Jakarta Timur',
-  },
-  {
-    isi: 'Awalnya ragu karena tidak bisa lihat kambingnya langsung. Ternyata dikirim foto dan video lengkap. Box-nya rapi, ada kartu nama anak kami. Recommended.',
-    nama: 'Fajar — Depok',
-  },
-  {
-    isi: 'Sudah dua kali pesan untuk anak pertama dan kedua. Admin fast-respon, pengantaran tidak pernah telat. Gulai-nya juara.',
-    nama: 'Sari — Bekasi',
   },
 ];
 

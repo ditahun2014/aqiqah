@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title={`Halaman tidak ditemukan | ${site.nama}`}
+  description="Halaman yang Anda cari tidak ada. Kembali ke beranda untuk melihat paket dan harga aqiqah."
+>
+  <main id="utama">
+    <div class="wadah kepala-halaman">
+      <p class="label">404</p>
+      <h1>Halaman ini tidak ada</h1>
+      <p class="pengantar">
+        Mungkin tautannya salah ketik, atau halamannya sudah pindah.
+        Paket dan harga aqiqah kami ada di beranda, tertulis lengkap.
+      </p>
+      <p class="aksi">
+        <a class="tombol tombol-utama" href="/">Ke beranda</a>
+        <a class="tombol tombol-garis" href="/#paket">Lihat paket &amp; harga</a>
+      </p>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .aksi { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+</style>

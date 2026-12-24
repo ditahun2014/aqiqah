@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, waLink, keunggulan, langkah } from '../data/site';
+const waUmum = waLink(`Assalamu'alaikum, saya mau tanya-tanya dulu soal paket aqiqah ${site.nama}.`);
+---
+
+<Layout
+  title={`Tentang Kami | ${site.nama}`}
+  description={`Kenalan dengan ${site.nama}: layanan aqiqah siap saji di ${site.kota} dengan harga paket tertulis, penyembelihan terdokumentasi, dan dapur produksi sendiri.`}
+>
+  <main id="utama">
+    <div class="wadah kepala-halaman">
+      <p class="label">Tentang kami</p>
+      <h1>Aqiqah dikerjakan sendiri, dari hewan sampai antar</h1>
+      <p class="pengantar">
+        {site.nama} adalah layanan aqiqah siap saji untuk keluarga di {site.kota}.
+        Kami memilih hewan yang sehat dan cukup umur, menyembelihnya atas nama anak
+        Anda, memasaknya di dapur kami, lalu mengantarnya sebagai nasi box yang siap
+        dibagikan. Tidak ada proses yang kami titipkan ke pihak lain tanpa Anda tahu.
+      </p>
+    </div>
+
+    <section class="seksi-rapat" aria-labelledby="judul-cara-kerja">
+      <div class="wadah dua-kolom">
+        <div>
+          <h2 class="judul-seksi" id="judul-cara-kerja">Cara kami bekerja</h2>
+          <p class="pengantar">
+            Kecemasan terbesar orang tua soal aqiqah biasanya tiga: hewannya benar
+            disembelih atas nama anak saya, masakannya enak dan bersih, dan box-nya
+            sampai sebelum tamu datang. Seluruh proses kami disusun untuk menjawab
+            tiga hal itu, dan buktinya kami kirim ke WhatsApp Anda di hari yang sama.
+          </p>
+          <a class="tombol tombol-utama cta" href="/#paket">Lihat paket &amp; harga</a>
+        </div>
+        <ol class="daftar-langkah">
+          {langkah.map((l, i) => (
+            <li>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{l.judul}</h3>
+                <p>{l.ket}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="judul-standar">
+      <div class="wadah">
+        <p class="label">Standar kami</p>
+        <h2 class="judul-seksi" id="judul-standar">Empat hal yang tidak kami kompromikan</h2>
+        <div class="baris-grid">
+          {keunggulan.map((k) => (
+            <article class="baris">
+              <h3>{k.judul}</h3>
+              <p>{k.ket}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="seksi-naik" aria-labelledby="judul-area">
+      <div class="wadah dua-kolom">
+        <div>
+          <p class="label">Area layanan</p>
+          <h2 class="judul-seksi" id="judul-area">Kami mengantar ke {site.kota}</h2>
+          <p class="pengantar">
+            Gratis ongkir mengikuti radius tiap paket. Di luar radius itu ada biaya
+            antar yang kami sampaikan di awal, sebelum Anda membayar apa pun.
+          </p>
+        </div>
+        <ul class="daftar-area">
+          {site.area.map((kota) => <li>{kota}</li>)}
+          <li class="area-lain">Kota lain di sekitarnya, tanyakan ke admin</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="judul-cta">
+      <div class="wadah cta-tengah">
+        <h2 class="judul-seksi" id="judul-cta">Mau tanya dulu sebelum memutuskan?</h2>
+        <p class="pengantar">Konsultasi dan hitungan kebutuhan box gratis, tanpa wajib pesan.</p>
+        <a class="tombol tombol-utama" href={waUmum} rel="noopener">Chat WhatsApp</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .seksi-rapat { padding-top: 0; }
+  .dua-kolom { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+  .cta { margin-top: 2rem; }
+  .daftar-langkah { list-style: none; padding: 0; margin: 0; }
+  .daftar-langkah li {
+    display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem;
+    padding-block: 1.25rem; border-top: 1px solid var(--garis);
+  }
+  .daftar-langkah li:last-child { border-bottom: 1px solid var(--garis); }
+  .daftar-langkah span { font-family: var(--mono); color: var(--aksen-gelap); padding-top: .3rem; }
+  .daftar-langkah h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+  .daftar-langkah p { color: var(--redup); }
+  .baris-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2rem; margin-top: 3rem; }
+  .baris { border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
+  .baris h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .baris p { color: var(--redup); }
+  .seksi-naik { background: var(--naik); }
+  .daftar-area { list-style: none; padding: 0; margin: 0; }
+  .daftar-area li {
+    font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em;
+    padding-block: .9rem; border-top: 1px solid var(--garis);
+  }
+  .daftar-area li:last-child { border-bottom: 1px solid var(--garis); }
+  .daftar-area .area-lain { font-size: 1.05rem; color: var(--redup); font-weight: 400; letter-spacing: 0; }
+  .cta-tengah .tombol { margin-top: 2rem; }
+  @media (max-width: 960px) {
+    .dua-kolom { grid-template-columns: 1fr; }
+    .baris-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  }
+  @media (max-width: 560px) {
+    .baris-grid { grid-template-columns: 1fr; }
+  }
+</style>
